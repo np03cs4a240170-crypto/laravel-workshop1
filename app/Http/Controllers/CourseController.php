@@ -17,6 +17,21 @@ class CourseController extends Controller
         return view('course.list', compact('courses'));
     }
 
+    public function search(Request $request)
+    {
+        $search = trim((string) $request->query('search', ''));
+
+        $query = $request->user()->role === 'admin'
+            ? Course::query()
+            : $request->user()->courses();
+
+        if ($search !== '') {
+            $query->where('name', 'like', "%{$search}%");
+        }
+
+        return response()->json($query->latest()->get());
+    }
+
     public function create()
     {
         return view('course.create');
@@ -34,7 +49,6 @@ class CourseController extends Controller
         ]);
 
         $validated['is_active'] = $request->has('is_active');
-
         $request->user()->courses()->create($validated);
 
         return redirect()->route('courses.index')
@@ -44,14 +58,12 @@ class CourseController extends Controller
     public function show(Course $course)
     {
         Gate::authorize('manage-course', $course);
-
         return view('course.detail', compact('course'));
     }
 
     public function edit(Course $course)
     {
         Gate::authorize('manage-course', $course);
-
         return view('course.edit', compact('course'));
     }
 
@@ -69,7 +81,6 @@ class CourseController extends Controller
         ]);
 
         $validated['is_active'] = $request->has('is_active');
-
         $course->update($validated);
 
         return redirect()->route('courses.index')
@@ -79,7 +90,6 @@ class CourseController extends Controller
     public function destroy(Course $course)
     {
         Gate::authorize('manage-course', $course);
-
         $course->delete();
 
         return redirect()->route('courses.index')
