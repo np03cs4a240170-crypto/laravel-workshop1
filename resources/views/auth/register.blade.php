@@ -1,44 +1,25 @@
 <x-layouts.app title="Register">
-    <div style="max-width: 420px; margin: 40px auto;">
-        <h1>Register</h1>
+    <div class="w-full max-w-md mx-auto bg-white border border-gray-200 rounded-lg shadow-sm p-6 sm:p-8 mt-6">
+        <h1 class="text-2xl font-bold text-gray-900 mb-6 text-center">Register</h1>
 
-        <form method="POST" action="/register">
+        <form method="POST" action="{{ route('register') }}">
             @csrf
+            <x-form-input label="Name" name="name" type="text" required autofocus />
+            <x-form-input label="Email" name="email" type="email" required />
+            <x-form-input label="Password" name="password" type="password" required />
+            <x-form-input label="Confirm Password" name="password_confirmation" type="password" required />
 
-            <div class="form-group">
-                <label for="name">Name</label>
-                <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus>
-                @error('name')
-                    <span class="error-text" style="color: red;">{{ $message }}</span>
-                @enderror
-            </div>
-
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input id="email" type="email" name="email" value="{{ old('email') }}" required>
-                @error('email')
-                    <span class="error-text" style="color: red;">{{ $message }}</span>
-                @enderror
-            </div>
-
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input id="password" type="password" name="password" required>
-                @error('password')
-                    <span class="error-text" style="color: red;">{{ $message }}</span>
-                @enderror
-            </div>
-
-            <div class="form-group">
-                <label for="password_confirmation">Confirm Password</label>
-                <input id="password_confirmation" type="password" name="password_confirmation" required>
-            </div>
-
-            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 12px;">Register</button>
+            <button type="submit"
+                    class="w-full mt-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-md cursor-pointer transition">
+                Register
+            </button>
         </form>
 
-        <p style="text-align: center; margin-top: 14px;">
-            Already have an account? <a href="/login">Login</a>
+        <p class="mt-4 text-center text-sm text-gray-600">
+            Already have an account?
+            <a href="{{ route('login') }}" class="text-blue-600 hover:text-blue-700 font-medium hover:underline">
+                Login
+            </a>
         </p>
     </div>
 </x-layouts.app>
