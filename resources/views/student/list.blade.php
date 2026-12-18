@@ -79,7 +79,7 @@
                     signal: controller.signal
                 });
                 const payload = await res.json();
-                const students = payload.data || [];
+                const students = payload.students || payload.data || [];
 
                 currentPage = payload.current_page || 1;
                 pageInfo.textContent = `Page ${currentPage}`;
